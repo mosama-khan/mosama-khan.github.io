@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic — Mohammad Osama Khan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">MOK</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#contact" class="nav-contact-btn">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="pd-page">
+    <div class="pd-inner">
+
+      <a href="index.html#education" class="pd-back">← Back to Education</a>
+
+      <header class="pd-header">
+        <span class="pd-number ac-year" id="ac-year"></span>
+        <h1 class="pd-title" id="ac-degree"></h1>
+        <p class="ac-institution" id="ac-institution"></p>
+        <div class="pd-tags" id="ac-tags"></div>
+      </header>
+
+      <div class="pd-body">
+
+        <div class="pd-main">
+          <p class="pd-overview" id="ac-overview"></p>
+          <div id="ac-sections"></div>
+        </div>
+
+        <aside class="pd-sidebar">
+          <div class="pd-highlights-box" id="ac-highlights"></div>
+          <a class="btn-primary pd-github-btn" id="ac-website" href="#" target="_blank" rel="noopener">
+            Visit Website ↗
+          </a>
+        </aside>
+
+      </div>
+
+      <!-- Courses accordion -->
+      <div id="ac-courses-section"></div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Mohammad Osama Khan · Magdeburg, Germany</p>
+  </footer>
+
+  <script src="academic-data.js"></script>
+  <script src="academic-page.js"></script>
+
+</body>
+</html>
