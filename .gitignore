@@ -1,3 +1,14 @@
-.claude/settings.local.json
-.DS_Store
+# === Windows / macOS junk files ===
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# === Editor folders ===
+.vscode/
+.idea/
+
+# === Log / temp files ===
+*.log
+*.tmp

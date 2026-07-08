@@ -50,30 +50,5 @@ const ACADEMICS = {
     highlights: ['4-year BBA programme', 'IFRS-aligned financial reporting', 'Managerial and Financial Accounting', 'Business Strategy, Ethics and law'],
     website: 'https://www.udst.edu.qa/academic/our-colleges/college-business/bachelor-business-administration-applied',
     courses: []
-  },
-  3: {
-    year: 'Certificate · 2023',
-    degree: 'Banking Accelerator Simulation',
-    institution: 'AmplifyME · In Partnership with UBS',
-    location: 'Online',
-    status: 'Completed',
-    tags: ['M&A', 'Financial Modelling', 'Excel', 'Investment Banking', 'Valuation', 'UBS'],
-    overview: 'An intensive investment banking simulation programme delivered by AmplifyME in partnership with UBS, one of the world\'s leading global investment banks. The programme replicates the analytical workflow of a junior investment banker, with a focus on financial modelling for Mergers & Acquisitions in Excel.',
-    sections: [
-      {
-        heading: 'Programme Structure',
-        body: 'The simulation placed participants in the role of an investment banking analyst working on a live M&A deal. Tasks mirrored real deal workflow: building financial models, preparing valuation analyses, and structuring deal recommendations — all under time pressure to simulate the pace of a real transaction.'
-      },
-      {
-        heading: 'Financial Modelling for M&A',
-        body: 'The core technical component involved building an integrated financial model in Excel for M&A analysis, covering accretion/dilution analysis, synergy modelling, pro forma financial statements, and LBO fundamentals. Models were built from scratch under guidance from UBS practitioners, emphasising best-practice Excel structure and audit-readiness.'
-      },
-      {
-        heading: 'Valuation Techniques',
-        body: 'Participants applied multiple valuation methodologies in the M&A context: precedent transaction analysis, comparable company analysis (trading comps), and DCF valuation. The programme emphasised triangulating across methods to arrive at a defensible valuation range, as would be presented in a real pitch book or fairness opinion.'
-      }
-    ],
-    highlights: ['UBS partnership programme', 'M&A financial modelling in Excel', 'Accretion/dilution & LBO fundamentals', 'Investment banking simulation'],
-    website: 'https://amplifyme.com'
   }
 };
