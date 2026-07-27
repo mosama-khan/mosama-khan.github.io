@@ -1,6 +1,28 @@
 const PROJECTS = {
   1: {
     number: '01',
+    title: 'Automated FP&A Reporting Engine — AI Variance Commentary',
+    tags: ['Python', 'Streamlit', 'Groq API', 'Llama 3.3 70B', 'pandas', 'openpyxl'],
+    overview: 'A Python tool that reads a company\'s income statement from Excel, calculates variance analysis, and generates AI-written commentary — automating the manual FP&A variance reporting process into a single-click workflow with a web interface. Built to pair with a manually-built Siemens AG FY2025 Excel FP&A model, created first specifically to validate that the automated output is analytically sound rather than just plausible-sounding text.',
+    sections: [
+      {
+        heading: 'Pipeline Architecture',
+        body: 'excel_reader.py searches a sheet for line items by name rather than fixed cell position, so extraction works regardless of exact row layout. variance_calculator.py computes the five calculated subtotal rows (Gross Profit, Operating Income, Income Before Tax, Net Income) and variance/variance % for every line item using the prior period as a budget proxy. narrative_generator.py builds a structured prompt from the variance data and calls the Groq API (Llama 3.3 70B) to generate a six-section commentary, and report_builder.py assembles everything into a timestamped, formatted two-sheet Excel workbook.'
+      },
+      {
+        heading: 'AI Commentary & Prompt Engineering',
+        body: 'Groq\'s free Llama 3.3 70B API was chosen deliberately over a frontier model to keep the project fully reproducible at no cost. This required deliberate prompt engineering to prevent the model from fabricating unsupported figures — an earlier prompt version caused it to hallucinate a plausible-looking margin percentage that wasn\'t present in the source data — and to keep commentary analytically deep rather than generic summary language.'
+      },
+      {
+        heading: 'Validation Against a Hand-Built Model',
+        body: 'The Excel file used for testing is the same hand-built, full 5-statement FP&A model (Income Statement, Balance Sheet, Cash Flow, Budget vs Actual, Forecast) built manually from Siemens AG\'s FY2025 Consolidated Financial Statements, including hand-written variance commentary. That manual build came first, deliberately, so the AI-generated commentary from this engine could be judged against real analyst reasoning rather than accepted at face value. The engine currently automates only the Income Statement and variance/commentary workflow.'
+      }
+    ],
+    highlights: ['Line-item name matching, not fixed cell position', 'Six-section AI-generated variance commentary', 'Validated against a hand-built Siemens FP&A model', 'Groq Llama 3.3 70B via a one-click Streamlit app'],
+    github: 'https://github.com/mosama-khan/fpa-reporting-engine'
+  },
+  2: {
+    number: '02',
     title: 'Smart Soil: IoT-Enabled Parametric Crop Insurance on Blockchain',
     tags: ['Solidity', 'Blockchain', 'IoT', 'Python', 'Ethereum', 'Raspberry Pi', 'Web3'],
     overview: 'A decentralised parametric crop insurance system that reads live soil moisture data from IoT sensors and automatically triggers Ethereum smart contract payouts based on predefined drought and flood thresholds — no manual claims process required. Built with a Raspberry Pi 4, ADS1115 ADC sensor, Solidity smart contract, and Python/Web3.py integration layer.',
@@ -21,8 +43,8 @@ const PROJECTS = {
     highlights: ['6-stage parametric trigger system', 'Ethereum smart contract payouts', 'Raspberry Pi 4 + ADS1115 sensor', 'Web3.py blockchain integration'],
     github: 'https://github.com/mosama-khan/smart-soil-blockchain-insurance'
   },
-  2: {
-    number: '02',
+  3: {
+    number: '03',
     title: 'Nvidia Stock Price Forecasting — Time Series & Monte Carlo',
     tags: ['Python', 'ARIMA', 'Prophet', 'Monte Carlo', 'GBM', 'Time Series'],
     overview: 'A time series forecasting and option pricing pipeline for Nvidia (NVDA) stock built in Python. The project moves from stationarity testing through ARIMA and Facebook Prophet forecasting to Monte Carlo simulation of future price paths and a Monte Carlo-based valuation of a real NVDA call option.',
@@ -43,8 +65,8 @@ const PROJECTS = {
     highlights: ['ARIMA(1,1,1) vs Facebook Prophet benchmark', 'Prophet RMSE of 6.25 vs ARIMA\'s 22.21', 'Monte Carlo GBM price-path simulation', 'European call priced from real market parameters'],
     github: 'https://github.com/mosama-khan/nvidia-time-series-forecasting'
   },
-  3: {
-    number: '03',
+  4: {
+    number: '04',
     title: 'CAPM & Fama-French Factor Analysis — Euronext 100',
     tags: ['Python', 'CAPM', 'Fama-French', 'OLS Regression', 'Asset Pricing', 'Euronext'],
     overview: 'An empirical asset pricing study applying CAPM and the Fama-French Three-Factor Model to five Euronext 100 equities — ING Groep (Banking), Kering (Luxury Goods), Thales (Defence & Aerospace), Galp Energia (Energy), and Ipsen (Pharmaceuticals) — over a five-year period (Nov 2020–Nov 2025). The project runs OLS regression to estimate factor loadings, compares model fit across both frameworks, and evaluates each stock\'s exposure to market, size, and value risk factors.',
@@ -64,27 +86,5 @@ const PROJECTS = {
     ],
     highlights: ['5 Euronext 100 equities across 4 sectors', 'OLS regression for CAPM & Fama-French', 'Jensen\'s Alpha estimation', 'Kenneth French factor data (SMB, HML)'],
     github: 'https://github.com/mosama-khan/capm-fama-french-euronext'
-  },
-  4: {
-    number: '04',
-    title: 'GBP/USD Currency Call Option Pricing',
-    tags: ['Python', 'Black-Scholes-Merton', 'GBM', 'Hypothesis Testing', 'FX', 'Derivatives'],
-    overview: 'A call option pricing model for the GBP/USD exchange rate built in Python. The project validates Geometric Brownian Motion as the underlying price process across four lookback windows of historical data, prices a 30-day call option using the Black-Scholes-Merton closed-form formula, and benchmarks the model output against a real market-quoted option premium.',
-    sections: [
-      {
-        heading: 'GBM Validation',
-        body: 'Ten years of daily GBP/USD data was pulled from Yahoo Finance and split into four lookback windows — 1-year, 2-year, 5-year, and 10-year — to estimate volatility and test model assumptions. For each window, Geometric Brownian Motion was assessed as a reasonable model for the exchange rate by checking normality of log returns (histogram and Q-Q plot), absence of autocorrelation (Ljung-Box test), stationarity of log returns (Augmented Dickey-Fuller test), and rolling 30-day volatility for constant variance.'
-      },
-      {
-        heading: 'Black-Scholes-Merton Pricing',
-        body: 'A 30-day GBP/USD call option was priced using the Black-Scholes-Merton closed-form formula, with volatility estimated separately from each of the four lookback windows. Across all windows, log returns showed no significant autocorrelation and rejected the null of a unit root, supporting stationarity and consistency with the GBM assumption.'
-      },
-      {
-        heading: 'Market Validation & Limitations',
-        body: "The model's calculated premium ($0.17483) was compared against a real market-quoted premium for a comparable 12-month option ($0.15377) sourced from Investing.com, overshooting the market price. The model uses a single domestic risk-free rate and a fixed strike of 1.00 rather than a full two-rate FX-specific formulation, and normality/homoskedasticity were assessed visually rather than with a formal statistical test — both noted as limitations for future iterations."
-      }
-    ],
-    highlights: ['GBM validated via Ljung-Box & ADF tests', 'Black-Scholes-Merton 30-day pricing', 'Benchmarked against real market premium', 'Four historical lookback windows (1Y/2Y/5Y/10Y)'],
-    github: 'https://github.com/mosama-khan/gbpusd-currency-call-option'
   }
 };
