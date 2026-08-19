@@ -1092,6 +1092,30 @@ img {
   line-height: 1.3;
 }
 
+/* Cards with a company logo pinned top-right */
+.cert-card-logo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  align-items: start;
+}
+
+.cert-card-logo .cert-logo {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  height: 40px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+}
+
+.cert-card-logo .cert-title,
+.cert-card-logo .cert-org,
+.cert-card-logo .cert-desc {
+  grid-column: 1;
+}
+
 .cert-org {
   font-size: 13px;
   color: var(--text-secondary);
