@@ -306,6 +306,11 @@ img {
   filter: grayscale(20%);
 }
 
+/* n8n wordmark is wider than the other marks — scale it down to match */
+.hero-logos img[alt="n8n"] {
+  height: 24px;
+}
+
 .hero-logos img:hover {
   opacity: 1;
   transform: translateY(-2px);
