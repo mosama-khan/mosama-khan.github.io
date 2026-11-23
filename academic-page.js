@@ -1,9 +1,15 @@
+// Built-in labels in the page's language (<html lang="de"> on German pages)
+const UI = {
+  en: { notFound: 'Entry not found.', goBack: 'Go back', glance: 'At a Glance', courses: 'Courses', coursesEmpty: 'Courses will be listed here soon.' },
+  de: { notFound: 'Eintrag nicht gefunden.', goBack: 'Zurück', glance: 'Auf einen Blick', courses: 'Module', coursesEmpty: 'Die Module werden hier in Kürze aufgeführt.' }
+}[document.documentElement.lang === 'de' ? 'de' : 'en'];
+
 const params   = new URLSearchParams(window.location.search);
 const academic = ACADEMICS[params.get('id')];
 
 if (!academic) {
   document.querySelector('.pd-inner').innerHTML =
-    '<p style="padding:60px 0;color:var(--text-muted)">Entry not found. <a href="index.html">Go back</a></p>';
+    '<p style="padding:60px 0;color:var(--text-muted)">' + UI.notFound + ' <a href="index.html">' + UI.goBack + '</a></p>';
 } else {
   document.title = academic.degree + ' — Mohammad Osama Khan';
 
@@ -33,7 +39,7 @@ if (!academic) {
   });
 
   const highlightsEl = document.getElementById('ac-highlights');
-  highlightsEl.innerHTML = '<p class="pd-highlights-label">At a Glance</p>';
+  highlightsEl.innerHTML = '<p class="pd-highlights-label">' + UI.glance + '</p>';
   academic.highlights.forEach(function (h) {
     const div = document.createElement('div');
     div.className   = 'pd-highlight-item';
@@ -44,10 +50,10 @@ if (!academic) {
   // Courses accordion
   const coursesSectionEl = document.getElementById('ac-courses-section');
   if (coursesSectionEl && academic.courses !== undefined) {
-    let html = '<div class="ac-courses-section"><h2 class="ac-courses-title">Courses</h2>';
+    let html = '<div class="ac-courses-section"><h2 class="ac-courses-title">' + UI.courses + '</h2>';
 
     if (academic.courses.length === 0) {
-      html += '<p class="ac-courses-empty">Courses will be listed here soon.</p>';
+      html += '<p class="ac-courses-empty">' + UI.coursesEmpty + '</p>';
     } else {
       html += '<div class="ac-courses-list">';
       academic.courses.forEach(function (course, i) {

@@ -1,9 +1,15 @@
+// Built-in labels in the page's language (<html lang="de"> on German pages)
+const UI = {
+  en: { notFound: 'Project not found.', goBack: 'Go back', highlights: 'Key Highlights' },
+  de: { notFound: 'Projekt nicht gefunden.', goBack: 'Zurück', highlights: 'Highlights' }
+}[document.documentElement.lang === 'de' ? 'de' : 'en'];
+
 const params  = new URLSearchParams(window.location.search);
 const project = PROJECTS[params.get('id')];
 
 if (!project) {
   document.querySelector('.pd-inner').innerHTML =
-    '<p style="padding:60px 0;color:var(--text-muted)">Project not found. <a href="index.html#projects">Go back</a></p>';
+    '<p style="padding:60px 0;color:var(--text-muted)">' + UI.notFound + ' <a href="index.html#projects">' + UI.goBack + '</a></p>';
 } else {
   document.title = project.title + ' — Mohammad Osama Khan';
 
@@ -32,7 +38,7 @@ if (!project) {
   });
 
   const highlightsEl = document.getElementById('pd-highlights');
-  highlightsEl.innerHTML = '<p class="pd-highlights-label">Key Highlights</p>';
+  highlightsEl.innerHTML = '<p class="pd-highlights-label">' + UI.highlights + '</p>';
   project.highlights.forEach(h => {
     const div = document.createElement('div');
     div.className   = 'pd-highlight-item';

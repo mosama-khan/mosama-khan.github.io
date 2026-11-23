@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projekt — Mohammad Osama Khan</title>
+  <!-- Keep German pages out of Google: search visitors always land on English -->
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../style.css?v=5" />
+  <link rel="stylesheet" href="../project.css?v=1" />
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">MOK</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">Über mich</a></li>
+      <li><a href="index.html#projects">Projekte</a></li>
+      <li><a href="index.html#experience">Erfahrung</a></li>
+      <li><a href="index.html#skills">Kenntnisse</a></li>
+      <li><a href="index.html#contact" class="nav-contact-btn">Kontakt</a></li>
+    </ul>
+    <div class="lang-switch" aria-label="Sprache">
+      <a href="../project.html" hreflang="en" lang="en">EN</a>
+      <span aria-hidden="true">|</span>
+      <a href="project.html" hreflang="de" lang="de" class="active" aria-current="page">DE</a>
+    </div>
+  </nav>
+
+  <main class="pd-page">
+    <div class="pd-inner">
+
+      <a href="index.html#projects" class="pd-back">← Zurück zu den Projekten</a>
+
+      <header class="pd-header">
+        <span class="pd-number" id="pd-number"></span>
+        <h1 class="pd-title" id="pd-title"></h1>
+        <div class="pd-tags" id="pd-tags"></div>
+      </header>
+
+      <div class="pd-body">
+
+        <div class="pd-main">
+          <p class="pd-overview" id="pd-overview"></p>
+          <div id="pd-sections"></div>
+        </div>
+
+        <aside class="pd-sidebar">
+          <div class="pd-highlights-box" id="pd-highlights"></div>
+          <a class="btn-primary pd-github-btn" id="pd-github" href="#" target="_blank" rel="noopener">
+            Auf GitHub ansehen ↗
+          </a>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Mohammad Osama Khan · Magdeburg, Deutschland</p>
+  </footer>
+
+  <script src="project-data.js?v=1"></script>
+  <script src="../project-page.js?v=2"></script>
+  <script src="../lang-switch.js?v=1"></script>
+
+</body>
+</html>

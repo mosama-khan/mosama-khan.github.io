@@ -150,6 +150,29 @@ img {
 .nav-links {
   display: flex;
   gap: 36px; /* Space between each link */
+  margin-left: auto; /* Keeps links + language switch together on the right */
+}
+
+/* EN | DE language switch, right of the nav links */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.lang-switch a {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.lang-switch a:hover,
+.lang-switch a.active {
+  color: var(--accent);
 }
 
 /* Individual nav link styles */
@@ -1489,6 +1512,12 @@ img {
   /* When menu is open, show the links */
   .nav-links.open {
     display: flex;
+  }
+
+  /* Language switch stays visible on mobile, next to the hamburger */
+  .lang-switch {
+    margin-left: auto;
+    margin-right: 16px;
   }
 
   .navbar {

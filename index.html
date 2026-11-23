@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- This links your CSS file to this HTML file -->
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 
 <body>
@@ -27,6 +27,12 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact" class="nav-contact-btn">Contact</a></li>
     </ul>
+    <!-- Language switch -->
+    <div class="lang-switch" aria-label="Language">
+      <a href="index.html" hreflang="en" lang="en" class="active" aria-current="page">EN</a>
+      <span aria-hidden="true">|</span>
+      <a href="de/index.html" hreflang="de" lang="de">DE</a>
+    </div>
     <!-- Hamburger menu icon for mobile - three lines -->
     <button class="nav-toggle" aria-label="Toggle menu">
       <span></span><span></span><span></span>
@@ -475,6 +481,7 @@
 
   <!-- This links your JavaScript file — always at the bottom of body -->
   <script src="script.js?v=1"></script>
+  <script src="lang-switch.js?v=1"></script>
 
 </body>
 </html>
