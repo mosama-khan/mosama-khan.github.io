@@ -306,8 +306,8 @@ img {
   filter: grayscale(20%);
 }
 
-/* n8n wordmark is wider than the other marks — scale it down to match */
-.hero-logos img[alt="n8n"] {
+/* SAP wordmark is wider than the other marks — scale it down to match */
+.hero-logos img[alt="SAP S/4HANA"] {
   height: 24px;
 }
 
@@ -974,6 +974,11 @@ img {
   width: auto;
   max-width: 80px;
   object-fit: contain;
+}
+
+/* SAP wordmark is very wide, so give it a little more room than the 80px cap */
+.tool-item img[alt="SAP S/4HANA"] {
+  max-width: 96px;
 }
 
 .tool-item span {
